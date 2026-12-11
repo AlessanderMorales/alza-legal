@@ -3,6 +3,7 @@
 Páginas públicas que pide Google Play para la app Alza:
 
 - `privacidad.html`: Política de privacidad (URL para Play Console).
+- `terminos.html`: Términos y condiciones.
 - `eliminar-cuenta.html`: cómo eliminar la cuenta con o sin la app (URL de eliminación de cuenta en Play Console).
 - `index.html`: portada con enlaces.
 

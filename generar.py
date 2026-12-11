@@ -3,8 +3,8 @@
 Uso: python generar.py [ruta/a/legal_content.dart]
 Por defecto lee legal_content.dart de esta carpeta (copia de
 lib/features/legal/legal_content.dart del repositorio de la app). Así la web
-dice exactamente lo mismo que la app. Escribe index.html, privacidad.html y
-eliminar-cuenta.html.
+dice exactamente lo mismo que la app. Escribe index.html, privacidad.html,
+terminos.html y eliminar-cuenta.html.
 """
 
 import html
@@ -40,7 +40,7 @@ def sections(text, list_name):
     result = []
     for a, b in zip(starts, starts[1:]):
         strings = dart_strings(body[a:b])
-        result.append((strings[0], strings[1:]))
+        result.append((fill(strings[0]), strings[1:]))
     return result
 
 
@@ -107,7 +107,7 @@ footer div { max-width: 760px; margin: 0 auto; padding: 20px 16px; }
 
 
 def page(filename, title, description, body):
-    nav = [("privacidad.html", "Privacidad"), ("eliminar-cuenta.html", "Eliminar cuenta")]
+    nav = [("privacidad.html", "Privacidad"), ("terminos.html", "Términos"), ("eliminar-cuenta.html", "Eliminar cuenta")]
     links = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if href == filename else ""}>{label}</a>' for href, label in nav)
     document = f"""<!DOCTYPE html>
@@ -146,6 +146,17 @@ page("privacidad.html", f"Política de privacidad de {BRAND}",
 <nav class="toc" aria-label="Contenido"><p>Contenido</p><ol>{toc}</ol></nav>
 {blocks}""")
 
+# Términos y condiciones
+terms = sections(source, "termsSections")
+terms_toc = "".join(f'<li><a href="#{slug(t)}">{html.escape(t)}</a></li>' for t, _ in terms)
+terms_blocks = "".join(f'<h2 id="{slug(t)}">{html.escape(t)}</h2>' + "".join(paragraph(p) for p in ps) for t, ps in terms)
+page("terminos.html", f"Términos y condiciones de {BRAND}",
+     f"Las reglas para usar {BRAND} como estudiante o profesor.",
+     f"""<h1>Términos y condiciones</h1>
+<p class="meta">Vigentes desde el {EFFECTIVE} · Versión {VERSION}</p>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol>{terms_toc}</ol></nav>
+{terms_blocks}""")
+
 # Eliminar cuenta (Google Play exige una página web para pedirlo)
 delete_section = next(ps for t, ps in privacy if t == "Eliminar tu cuenta")
 retention = next(ps for t, ps in privacy if t.startswith("Cuánto tiempo"))
@@ -173,10 +184,11 @@ page("index.html", BRAND, f"Páginas legales y de soporte de {BRAND}, la app par
 <p class="meta">Encuentra profesores, academias e institutos en Cochabamba, Bolivia.</p>
 <div class="links">
 <a href="privacidad.html"><strong>Política de privacidad</strong><span>Qué datos recogemos, para qué y cómo protegerlos.</span></a>
+<a href="terminos.html"><strong>Términos y condiciones</strong><span>Las reglas para usar Alza como estudiante o profesor.</span></a>
 <a href="eliminar-cuenta.html"><strong>Eliminar tu cuenta</strong><span>Cómo borrar tu cuenta y tus datos, con o sin la app.</span></a>
 </div>""")
 
 missing = sorted(set(re.findall(r"\[[A-ZÁÉÍÓÚÑ \-]+\]", source)))
-print("Listo: index.html, privacidad.html, eliminar-cuenta.html")
+print("Listo: index.html, privacidad.html, terminos.html, eliminar-cuenta.html")
 if missing:
     print("Falta completar en los textos:", ", ".join(missing))
