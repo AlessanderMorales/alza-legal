@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alza</title>
+<meta name="description" content="Páginas legales y de soporte de Alza, la app para encontrar profesores en Cochabamba.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#0B1F3A; --ink:#0B1F3A; --muted:#4A5A72; --line:#E5E9F0; --soft:#F5F7FA; --bg:#FFFFFF; --lime:#B6F23A; --focus:#22D3EE; }
+@media (prefers-color-scheme: dark) { :root { --ink:#EEF2F7; --muted:#A9B5C6; --line:#22324B; --soft:#13243D; --bg:#0B1F3A; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+header { border-bottom: 1px solid var(--line); }
+.bar { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; align-items: center; gap: 12px; }
+.bar img { width: 36px; height: 36px; }
+.bar strong { font-size: 20px; letter-spacing: -0.02em; }
+.bar nav { margin-left: auto; display: flex; gap: 16px; font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--muted); }
+.bar nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: clamp(28px, 5vw, 36px); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 8px; }
+.meta { color: var(--muted); font-size: 15px; margin: 0 0 32px; }
+h2 { font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; margin: 40px 0 8px; scroll-margin-top: 16px; }
+p { margin: 0 0 14px; max-width: 68ch; }
+mark { background: #FFE58A; color: #0B1F3A; padding: 0 4px; border-radius: 4px; }
+.toc { background: var(--soft); border-radius: 16px; padding: 16px 20px; margin: 0 0 8px; }
+.toc p { margin: 0 0 6px; font-weight: 600; }
+.toc ol { margin: 0; padding-left: 20px; columns: 2 260px; column-gap: 32px; }
+.toc li { margin: 2px 0; font-size: 15px; break-inside: avoid; }
+.steps { padding-left: 22px; } .steps li { margin: 6px 0; max-width: 64ch; }
+.cta { display: inline-block; background: var(--lime); color: #0B1F3A; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 12px; margin: 8px 0 16px; }
+.links { display: grid; gap: 12px; margin-top: 24px; }
+.links a { display: block; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; text-decoration: none; }
+.links a span { display: block; color: var(--muted); font-size: 15px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer div { max-width: 760px; margin: 0 auto; padding: 20px 16px; }
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="index.html"><img src="icono.svg" alt=""></a><strong>Alza</strong><nav aria-label="Páginas"><a href="privacidad.html">Privacidad</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></nav></div></header>
+<main>
+<h1>Alza</h1>
+<p class="meta">Encuentra profesores, academias e institutos en Cochabamba, Bolivia.</p>
+<div class="links">
+<a href="privacidad.html"><strong>Política de privacidad</strong><span>Qué datos recogemos, para qué y cómo protegerlos.</span></a>
+<a href="eliminar-cuenta.html"><strong>Eliminar tu cuenta</strong><span>Cómo borrar tu cuenta y tus datos, con o sin la app.</span></a>
+</div>
+</main>
+<footer><div>Alza · Cochabamba, Bolivia · <a href="mailto:alzaappofficial@gmail.com">alzaappofficial@gmail.com</a></div></footer>
+</body>
+</html>
