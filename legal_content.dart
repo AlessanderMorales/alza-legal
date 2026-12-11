@@ -121,9 +121,6 @@ const termsSections = [
   LegalSection('Responsabilidad', [
     'La app se ofrece tal cual. En la medida en que la ley lo permita, ${Brand.name} no responde por lo que ocurra entre usuarios, por servicios prestados por terceros ni por daños indirectos. Esto no limita los derechos que la ley no permite renunciar.',
   ]),
-  LegalSection('Ley aplicable', [
-    'Estos Términos se rigen por las leyes del Estado Plurinacional de Bolivia. Las controversias se someterán a los jueces y tribunales competentes de Cochabamba, sin perjuicio de los derechos que la ley reconozca a las personas consumidoras.',
-  ]),
   LegalSection('Cambios en los términos', [
     'Publicaremos los cambios en la app con su fecha. Si son importantes, te avisaremos y pediremos que aceptes de nuevo antes de seguir usando la app. Versión vigente: $legalPolicyVersion.',
   ]),
