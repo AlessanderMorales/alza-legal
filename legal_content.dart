@@ -21,12 +21,14 @@ const privacySections = [
     'Perfil de estudiante: edad, ciudad y zona que declaras, áreas y temas de interés, presupuesto y preferencias de búsqueda.',
     'Perfil de profesor: nombre público, foto, galería de fotos, video corto si lo subes, descripción, experiencia, temas, zona, horario, rango de precio en bolivianos y tu número de WhatsApp.',
     'Uso de la app: favoritos, reseñas, reportes y bloqueos, y eventos como visitas a perfiles, toques en el botón de WhatsApp, y las impresiones, clics y omisiones de anuncios. Estos eventos se asocian a tu cuenta cuando tienes sesión iniciada.',
+    'Cuenta de profesor activa: la fecha en que empieza y vence tu periodo visible, si pediste activarla o renovarla, y quién del equipo la habilitó o deshabilitó y cuándo.',
     'En tu dispositivo guardamos preferencias locales, como el sonido, el modo oscuro y tus decisiones de consentimiento.',
     'Verificación de identidad (solo profesores que la inician): foto del frente y del reverso de tu carnet, tres fotos de tu rostro tomadas con la cámara frontal durante el reto de gestos, el resultado de la comparación facial y el resultado de la revisión. Ver «Verificación de identidad y datos biométricos».',
     'No recogemos tu ubicación por GPS. La zona o ciudad es un dato que tú declaras. No accedemos a tus contactos, micrófono ni a tu galería de fotos, salvo las imágenes que elijas subir.',
   ]),
   LegalSection('Para qué usamos tus datos', [
     'Usamos tus datos para crear y proteger tu cuenta, mostrarte perfiles según tus intereses y zona, publicar tu perfil si eres profesor, guardar tus favoritos, permitir reseñas y atender reportes.',
+    'Si eres profesor, también los usamos para controlar el periodo en que tu perfil está activo, avisarte antes de que venza y atender tus pedidos de activación o renovación.',
     'También los usamos para medir cuántas veces se ve un perfil o se toca el botón de WhatsApp (el profesor ve esas cifras agregadas), detectar abusos y fraude, y mejorar la app.',
     'No vendemos tus datos ni los usamos para decisiones automáticas con efectos legales sobre ti. La verificación de identidad no se aprueba de forma automática: la decide una persona.',
   ]),
@@ -46,6 +48,7 @@ const privacySections = [
     'Otros usuarios. Tu perfil de profesor es visible en el catálogo: nombre público, fotos, descripción, temas, ciudad, zona, rango de precio y reseñas. Si eres estudiante, tu nombre aparece junto a las reseñas que escribas y el profesor reseñado puede verlas, responderlas y reportarlas. Tu perfil de estudiante no aparece en el catálogo.',
     'WhatsApp. El número de WhatsApp de un profesor no aparece en su ficha. Solo se entrega, a quien tiene sesión iniciada, dentro del enlace de WhatsApp que se abre al tocar el botón de contacto. Al tocarlo sales de la app: WhatsApp (Meta) trata la conversación con sus propias políticas, y el profesor verá tu número y tu perfil de WhatsApp. Registramos que tocaste el botón.',
     'Proveedores de infraestructura. Usamos Amazon Web Services (AWS) para autenticación (Cognito), base de datos, almacenamiento y entrega de archivos, y reconocimiento facial (Rekognition). Actúan por encargo nuestro. Google ML Kit se ejecuta dentro de tu teléfono.',
+    'Equipo de ${Brand.name}. Cuando un profesor pide activar o renovar su cuenta, avisamos por correo al equipo con su nombre y un enlace a la página interna donde se habilita (el aviso se envía con Amazon SNS). Si además escribe al WhatsApp del equipo, esa conversación se rige por las condiciones de WhatsApp.',
     'Anuncios. Las campañas que se muestran en la app son gestionadas por nosotros. Hoy no hay una red publicitaria de terceros. Si la incorporamos, actualizaremos esta política y pediremos tu consentimiento antes.',
     'Obligaciones legales. Podemos entregar datos a una autoridad competente cuando una norma o una orden válida lo exijan.',
     'Las fotos de perfil y de galería se sirven mediante enlaces de nuestro almacén. Quien conozca el enlace de una foto puede verla.',
@@ -59,6 +62,7 @@ const privacySections = [
   ]),
   LegalSection('Cuánto tiempo guardamos los datos', [
     'Cuenta y perfil: mientras la cuenta esté activa. Fotos, galería y archivos que subiste: mientras exista tu perfil.',
+    'Cuenta de profesor que vence: no borramos nada. Tu perfil y tus datos se conservan, solo dejan de mostrarse a los estudiantes hasta que la cuenta vuelva a estar activa o la elimines.',
     'Verificación de identidad: las imágenes, hasta la decisión o como máximo 7 días, como se explicó. El resultado y sus fechas se conservan mientras tu cuenta exista.',
     'Eventos de uso: se asocian a tu cuenta mientras exista. Al eliminarla, el vínculo con tu cuenta se rompe y pueden quedar como estadísticas sin identificarte.',
     'Registros técnicos: se conservan 14 días. Copias de seguridad de la base de datos: hasta 7 días, tras los cuales se descartan las que contienen datos ya eliminados.',
@@ -93,13 +97,19 @@ const termsSections = [
     'Al crear una cuenta declaras que tienes 18 años o más y aceptas estos Términos y la Política de privacidad. Para consultas o reportes escribe a $legalContactEmail.',
   ]),
   LegalSection('Somos un intermediario', [
-    '${Brand.name} solo facilita el encuentro. No es parte de las clases ni de los acuerdos entre estudiantes y profesores, no cobra por ellas, no recibe pagos y no garantiza su calidad, disponibilidad, resultados ni las credenciales que cada profesor declare.',
+    '${Brand.name} solo facilita el encuentro. No es parte de las clases ni de los acuerdos entre estudiantes y profesores, no cobra por ellas, no recibe pagos por ellas y no garantiza su calidad, disponibilidad, resultados ni las credenciales que cada profesor declare.',
     'Los profesores, academias e institutos son independientes y no son empleados de ${Brand.name}. Antes de contratar, comprueba las condiciones y la idoneidad de quien enseña.',
     'La insignia de verificado indica que una persona revisó que quien publica coincide con su carnet. No certifica que enseñe bien ni que el carnet sea auténtico.',
   ]),
   LegalSection('Precios y pagos', [
     'El rango de precio de cada perfil es orientativo. El precio final, los paquetes, los pagos, las cancelaciones y los reembolsos se acuerdan en privado entre estudiante y profesor, fuera de la app. ${Brand.name} no interviene en ellos.',
     'El contacto se hace por WhatsApp. Al tocar el botón sales de la app y la conversación se rige por las condiciones de WhatsApp.',
+  ]),
+  LegalSection('Cuenta de profesor: mes gratis y renovación', [
+    'Al empezar como profesor tienes un primer mes gratis en que tu perfil puede aparecer en el catálogo. Se da una sola vez por cuenta. Si tu identidad todavía no está aprobada, el mes empieza a contar cuando se aprueba.',
+    'Te avisamos en la app durante los 3 días antes de que venza. Al vencer, tu perfil deja de mostrarse a los estudiantes, pero no borramos nada: tus datos, fotos, planes y reseñas se conservan.',
+    'Para volver a aparecer pide la activación o la renovación desde la app. El equipo de ${Brand.name} la revisa y, si corresponde, la habilita por un mes más. Antes de habilitarla te diremos las condiciones, incluido el precio si lo tiene. No te cobraremos nada sin que lo aceptes.',
+    'Podemos deshabilitar una cuenta de profesor si incumple estos Términos. Puedes eliminar tu cuenta cuando quieras.',
   ]),
   LegalSection('Tu cuenta y conducta', [
     'Da datos veraces, mantenlos al día, protege tu contraseña y avísanos si notas un uso que no reconoces. Eres responsable de lo que ocurra en tu cuenta.',
