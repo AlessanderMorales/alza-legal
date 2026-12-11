@@ -13,7 +13,7 @@ class LegalSection {
 
 const privacySections = [
   LegalSection('Quién es responsable', [
-    '${Brand.name} es un mercado para conectar estudiantes y profesores en Cochabamba, Bolivia. La app es operada por [RAZÓN SOCIAL], responsable del tratamiento de tus datos personales.',
+    '${Brand.name} es un mercado para conectar estudiantes y profesores en Cochabamba, Bolivia.',
     'Para consultas de privacidad o para ejercer tus derechos, escribe a $legalContactEmail.',
   ]),
   LegalSection('Datos que recogemos', [
@@ -89,7 +89,7 @@ const privacySections = [
 
 const termsSections = [
   LegalSection('Qué es ${Brand.name} y aceptación', [
-    '${Brand.name} es un mercado para conectar estudiantes con profesores, academias e institutos en Cochabamba, Bolivia. Es operada por [RAZÓN SOCIAL].',
+    '${Brand.name} es un mercado para conectar estudiantes con profesores, academias e institutos en Cochabamba, Bolivia.',
     'Al crear una cuenta declaras que tienes 18 años o más y aceptas estos Términos y la Política de privacidad. Para consultas o reportes escribe a $legalContactEmail.',
   ]),
   LegalSection('Somos un intermediario', [
